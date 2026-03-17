@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact | Prabhu Yaswanth </title>
+    <link rel="stylesheet" href="styles/main.css" />
+    <link rel="stylesheet" href="styles/components.css" />
+  </head>
+  <body class="page-contact">
+    <header class="nav-header">
+      <nav class="navbar">
+        <div class="nav-left">
+          <a href="index.html" class="logo-text">Prabhu<span>Yaswanth</span></a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links">
+          <a href="index.html#home" class="nav-link">Home</a>
+          <a href="index.html#about" class="nav-link">About</a>
+          <a href="index.html#skills" class="nav-link">Skills</a>
+          <a href="projects.html" class="nav-link">Projects</a>
+          <a href="coding-profiles.html" class="nav-link">Coding Profiles</a>
+          <a href="index.html#education" class="nav-link">Education</a>
+          <a href="index.html#career" class="nav-link">Career Vision</a>
+          <a href="contact.html" class="nav-link active">Contact</a>
+        </div>
+        <div class="nav-actions"></div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="section hero hero-compact">
+        <div class="hero-bg">
+          <div class="gradient-orbit orbit-1"></div>
+          <div class="gradient-orbit orbit-2"></div>
+        </div>
+        <div class="container hero-compact-content">
+          <h1 class="hero-title">Contact</h1>
+          <p class="hero-subtitle">
+            Let's build something meaningful together.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container contact-layout">
+          <form class="contact-form glass" id="contact-form">
+            <h2>Send a Message</h2>
+            <div class="field-group">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" required />
+            </div>
+            <div class="field-group">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+            <div class="field-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary ripple">Send Message</button>
+            <p class="form-status" id="form-status" aria-live="polite"></p>
+          </form>
+
+          <aside class="contact-side glass">
+            <h2>Connect</h2>
+            <p>
+              I'm always open to discussing new projects, collaborations, or learning
+              opportunities in full stack, cloud, and DevOps.
+            </p>
+            <div class="social-links">
+              <a
+                href="https://github.com/PrabhuYaswanth"
+                target="_blank"
+                rel="noreferrer"
+                class="social-pill"
+              >
+                GitHub
+              </a>
+              <a
+                href="https://www.linkedin.com/in/prabhuyaswanth"
+                target="_blank"
+                rel="noreferrer"
+                class="social-pill"
+              >
+                LinkedIn
+              </a>
+              <a href="https://mail.google.com/mail/?view=cm&to=prabhuyaswanth7@gmail.com" target="_blank" rel="noreferrer" class="social-pill">
+                Email
+              </a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+          <p>© <span id="year"></span> Prabhu Yaswanth. Built with HTML, CSS &amp; JavaScript.</p>
+          <div class="footer-links">
+            <a href="https://github.com/PrabhuYaswanth" target="_blank" rel="noreferrer"
+              >GitHub</a
+            >
+            <a href="https://www.linkedin.com/in/prabhuyaswanth" target="_blank" rel="noreferrer"
+              >LinkedIn</a
+            >
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+      <div class="footer-gradient-line"></div>
+    </footer>
+
+    <div class="toast" id="contact-toast" aria-live="polite" role="status"></div>
+
+    <script src="scripts/theme.js"></script>
+    <script src="scripts/animations.js"></script>
+    <script src="scripts/nav.js"></script>
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        addDoc,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyA-6XTLzBIhNQvfGxuj6DMjosGdIpvIW1Q",
+        authDomain: "prabhu--s-portofolio.firebaseapp.com",
+        projectId: "prabhu--s-portofolio",
+        storageBucket: "prabhu--s-portofolio.firebasestorage.app",
+        messagingSenderId: "759637234392",
+        appId: "1:759637234392:web:3974838c21b089ea4efdad",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const form = document.getElementById("contact-form");
+      const statusEl = document.getElementById("form-status");
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+
+        submitBtn.disabled = true;
+        statusEl.textContent = "Sending…";
+        statusEl.style.color = "";
+
+        try {
+          await addDoc(collection(db, "contacts"), {
+            name,
+            email,
+            message,
+            createdAt: serverTimestamp(),
+          });
+          form.reset();
+          statusEl.textContent = "";
+          showToast("Message sent! I'll get back to you soon.", "success");
+        } catch (err) {
+          console.error("Firebase error:", err);
+          statusEl.textContent = "";
+          showToast("Something went wrong. Please try again or email me directly.", "error");
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      function showToast(message, type) {
+        const toast = document.getElementById("contact-toast");
+        toast.textContent = message;
+        toast.className = "toast toast--show toast--" + (type || "success");
+        clearTimeout(toast._hideId);
+        toast._hideId = setTimeout(() => {
+          toast.classList.remove("toast--show");
+        }, 4000);
+      }
+    </script>
+  </body>
+</html>
+
