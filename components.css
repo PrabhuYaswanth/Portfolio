@@ -1,0 +1,39 @@
+.card {
+  border-radius: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-text);
+}
+
+.card p,
+.card span,
+.card li {
+  color: var(--color-text-soft);
+}
+html[data-theme="light"] .card {
+  background: var(--color-surface);
+}
+
+.placeholder-img {
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.page-projects main,
+.page-coding-profiles main,
+.page-contact main {
+  background: radial-gradient(circle at top, var(--color-bg-soft), transparent 55%);
+}
+
+.reveal-target {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.reveal-target.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 440ms ease-out, transform 440ms ease-out;
+}
+
